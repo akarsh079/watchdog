@@ -9,23 +9,51 @@ constexpr uint8_t BUS_A_SCL_PIN = 22;
 constexpr uint8_t BUS_B_SDA_PIN = 32; 
 constexpr uint8_t BUS_B_SCL_PIN = 33;  
 constexpr uint8_t SENSOR_ADDRESS = 0x77; 
+constexpr float MIN_VALID_PA = 30000.0f;
+constexpr float MAX_VALID_PA = 110000.0f;
 
+QueueHandle_t queueA;
+QueueHandle_t queueB;
+
+// classes
 struct Reading{
   float pressure;
   uint32_t timestampMS;
   uint8_t sensorId;
+  bool valid;
 };
 
-Adafruit_BMP280 bmpA(&Wire);
-Adafruit_BMP280 bmpB(&Wire1);
-QueueHandle_t queueA;
-QueueHandle_t queueB;
+class Sensor {
+public:
+  Sensor(TwoWire &bus, uint8_t id) : bmp_(&bus), id_(id), ready_(false) {}
+  bool begin(uint8_t address){ ready_ = bmp_.begin(address); return ready_; }
+  Reading read(){
+    if(!ready_){
+      return Reading{NAN, millis(), id_, false}; 
+    }
+    float p = bmp_.readPressure(); 
+    bool v = false;
+    if(!isnan(p) && MIN_VALID_PA <= p && p <= MAX_VALID_PA){
+      v = true;
+    }
+    return Reading{p, millis(), id_, v};
+  }
+  uint8_t id() const {return id_;}
+private:
+  Adafruit_BMP280 bmp_;
+  uint8_t id_;
+  bool ready_;
+};
 
+// sensors in use
+Sensor sensorA(Wire, 0);
+Sensor sensorB(Wire1, 1);
+
+// tasks
 void myTaskA(void *param) {
   TickType_t lastWake = xTaskGetTickCount();
-  for (;;) {
-    float p = bmpA.readPressure(); 
-    Reading result = {p, millis(), 0};
+  for (;;) { 
+    Reading result = sensorA.read();
     if(xQueueSend(queueA, &result, 0) != pdTRUE){
       Serial.print("A full at: ");
       Serial.print(result.timestampMS);
@@ -39,8 +67,7 @@ void myTaskA(void *param) {
 void myTaskB(void *param) {
   TickType_t lastWake = xTaskGetTickCount();
   for (;;) {
-    float p = bmpB.readPressure(); 
-    Reading result = {p, millis(), 1};
+    Reading result = sensorB.read();
     if(xQueueSend(queueB, &result, 0) != pdTRUE){
       Serial.print("B full at: ");
       Serial.print(result.timestampMS);
@@ -53,10 +80,24 @@ void myTaskB(void *param) {
 
 void comparatorTask(void *param){
   for(;;){
+    // receive Reading A
     Reading rA;
     if (xQueueReceive(queueA, &rA, portMAX_DELAY) != pdTRUE) {continue;}
+
+    // receive Reading B
     Reading rB;
     if (xQueueReceive(queueB, &rB, portMAX_DELAY) != pdTRUE) {continue;}
+
+    // checks
+    if(!rA.valid || !rB.valid){
+      digitalWrite(STATUS_LED_PIN, HIGH);
+      if (!rA.valid){ Serial.println("FAULT: sensor A invalid"); }
+      if (!rB.valid){ Serial.println("FAULT: sensor B invalid"); }
+      continue;
+    }
+
+    //dp calculation
+
     int32_t dt = static_cast<int32_t>(rB.timestampMS - rA.timestampMS);
     float dp = rB.pressure - rA.pressure;
     if(fabsf(dp) > FAULT_THRESHOLD_PA){
@@ -65,6 +106,8 @@ void comparatorTask(void *param){
     else{
       digitalWrite(STATUS_LED_PIN, LOW);
     }
+
+    //print statement
     Serial.print("tA=");
     Serial.print(rA.timestampMS);
     Serial.print(" tB=");
@@ -115,28 +158,20 @@ void setup(){
   scanI2C(Wire, "A");
   scanI2C(Wire1, "B");
 
-  bool okA = bmpA.begin(SENSOR_ADDRESS);
+  bool okA = sensorA.begin(SENSOR_ADDRESS);
   if(!okA){
-    Serial.println("BMP280A not found at 0x77");
+    Serial.println("SENSOR A NOT FOUND");
   }
   else{
-    Serial.print("BMP280A OK: P=");
-    Serial.print(bmpA.readPressure());
-    Serial.print(" Pa, T=");
-    Serial.print(bmpA.readTemperature());
-    Serial.println(" C");
+    Serial.println("SENSOR A OK");
   }
 
-  bool okB = bmpB.begin(SENSOR_ADDRESS);
+  bool okB = sensorB.begin(SENSOR_ADDRESS);
   if(!okB){
-    Serial.println("BMP280B not found at 0x77");
+    Serial.println("SENSOR B NOT FOUND");
   }
   else{
-    Serial.print("BMP280 B OK: P=");
-    Serial.print(bmpB.readPressure());
-    Serial.print(" Pa, T=");
-    Serial.print(bmpB.readTemperature());
-    Serial.println(" C");
+    Serial.println("SENSOR B OK");
   }
 
   queueA = xQueueCreate(10, sizeof(Reading));
