@@ -4,8 +4,10 @@
 // constants
 constexpr uint8_t STATUS_LED_PIN = 25;
 constexpr float FAULT_THRESHOLD_PA = 35.0f;
-constexpr uint8_t SDA_PIN = 21; 
-constexpr uint8_t SCL_PIN = 22; 
+constexpr uint8_t BUS_A_SDA_PIN = 21; 
+constexpr uint8_t BUS_A_SCL_PIN = 22;
+constexpr uint8_t BUS_B_SDA_PIN = 32; 
+constexpr uint8_t BUS_B_SCL_PIN = 33;  
 constexpr uint8_t SENSOR_ADDRESS = 0x77; 
 
 struct Reading{
@@ -14,14 +16,15 @@ struct Reading{
   uint8_t sensorId;
 };
 
-Adafruit_BMP280 bmp;
+Adafruit_BMP280 bmpA(&Wire);
+Adafruit_BMP280 bmpB(&Wire1);
 QueueHandle_t queueA;
 QueueHandle_t queueB;
 
 void myTaskA(void *param) {
   TickType_t lastWake = xTaskGetTickCount();
   for (;;) {
-    float p = bmp.readPressure(); 
+    float p = bmpA.readPressure(); 
     Reading result = {p, millis(), 0};
     if(xQueueSend(queueA, &result, 0) != pdTRUE){
       Serial.print("A full at: ");
@@ -36,10 +39,10 @@ void myTaskA(void *param) {
 void myTaskB(void *param) {
   TickType_t lastWake = xTaskGetTickCount();
   for (;;) {
-    delay(50);
-    Reading result = {101355.0f + random(-5, 6), millis(), 1};
+    float p = bmpB.readPressure(); 
+    Reading result = {p, millis(), 1};
     if(xQueueSend(queueB, &result, 0) != pdTRUE){
-      Serial.print("B full at:  ");
+      Serial.print("B full at: ");
       Serial.print(result.timestampMS);
       Serial.print(" # of items: ");
       Serial.println(uxQueueMessagesWaiting(queueB));
@@ -77,22 +80,25 @@ void comparatorTask(void *param){
   }
 }
 
-void scanI2C(){
+void scanI2C(TwoWire &bus, const char *busName){
   uint8_t count = 0;
   for (uint8_t address = 1; address < 127; ++address){
-    Wire.beginTransmission(address);
-    uint8_t result = Wire.endTransmission();
+    bus.beginTransmission(address);
+    uint8_t result = bus.endTransmission();
     if(result == 0){
-      Serial.print("0x");
+      Serial.print(busName);
+      Serial.print(": 0x");
       Serial.println(address, HEX);
       ++count;
     }
   }
   if(count == 0){
-    Serial.println("No I2C devices found - check wiring");
+    Serial.print(busName);
+    Serial.println(": No I2C devices found - check wiring");
   }
   else{
-    Serial.print("Found ");
+    Serial.print(busName);
+    Serial.print(": Found ");
     Serial.print(count);
     Serial.println(" device(s)");
   }
@@ -103,18 +109,33 @@ void setup(){
   pinMode(STATUS_LED_PIN, OUTPUT);
   digitalWrite(STATUS_LED_PIN, LOW);
 
-  Wire.begin(SDA_PIN, SCL_PIN);
-  scanI2C();
+  Wire.begin(BUS_A_SDA_PIN, BUS_A_SCL_PIN);
+  Wire1.begin(BUS_B_SDA_PIN, BUS_B_SCL_PIN);
 
-  bool ok = bmp.begin(SENSOR_ADDRESS);
-  if(!ok){
-    Serial.println("BMP280 not found at 0x77");
+  scanI2C(Wire, "A");
+  scanI2C(Wire1, "B");
+
+  bool okA = bmpA.begin(SENSOR_ADDRESS);
+  if(!okA){
+    Serial.println("BMP280A not found at 0x77");
   }
   else{
-    Serial.print("BMP280 OK: P=");
-    Serial.print(bmp.readPressure());
+    Serial.print("BMP280A OK: P=");
+    Serial.print(bmpA.readPressure());
     Serial.print(" Pa, T=");
-    Serial.print(bmp.readTemperature());
+    Serial.print(bmpA.readTemperature());
+    Serial.println(" C");
+  }
+
+  bool okB = bmpB.begin(SENSOR_ADDRESS);
+  if(!okB){
+    Serial.println("BMP280B not found at 0x77");
+  }
+  else{
+    Serial.print("BMP280 B OK: P=");
+    Serial.print(bmpB.readPressure());
+    Serial.print(" Pa, T=");
+    Serial.print(bmpB.readTemperature());
     Serial.println(" C");
   }
 
