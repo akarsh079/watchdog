@@ -49,30 +49,26 @@ private:
 Sensor sensorA(Wire, 0);
 Sensor sensorB(Wire1, 1);
 
-// tasks
-void myTaskA(void *param) {
-  TickType_t lastWake = xTaskGetTickCount();
-  for (;;) { 
-    Reading result = sensorA.read();
-    if(xQueueSend(queueA, &result, 0) != pdTRUE){
-      Serial.print("A full at: ");
-      Serial.print(result.timestampMS);
-      Serial.print(" # of items: ");
-      Serial.println(uxQueueMessagesWaiting(queueA));
-    }
-    vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(500));
-  }
-}
+struct SensorTaskConfig{
+  Sensor *sensor;
+  QueueHandle_t queue;
+  const char *name; 
+};
 
-void myTaskB(void *param) {
+SensorTaskConfig configA = {&sensorA, nullptr, "A"};
+SensorTaskConfig configB = {&sensorB, nullptr, "B"};
+
+void sensorTask(void *param){
   TickType_t lastWake = xTaskGetTickCount();
-  for (;;) {
-    Reading result = sensorB.read();
-    if(xQueueSend(queueB, &result, 0) != pdTRUE){
-      Serial.print("B full at: ");
+  SensorTaskConfig *cfg = static_cast<SensorTaskConfig*>(param);
+  for(;;){
+    Reading result = cfg->sensor->read();
+    if(xQueueSend(cfg->queue, &result, 0) != pdTRUE){
+      Serial.print(cfg->name);
+      Serial.print(" full at: ");
       Serial.print(result.timestampMS);
       Serial.print(" # of items: ");
-      Serial.println(uxQueueMessagesWaiting(queueB));
+      Serial.println(uxQueueMessagesWaiting(cfg->queue));
     }
     vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(500));
   }
@@ -176,8 +172,11 @@ void setup(){
 
   queueA = xQueueCreate(10, sizeof(Reading));
   queueB = xQueueCreate(10, sizeof(Reading));
-  xTaskCreate(myTaskA, "A", 4096, NULL, 1, NULL);
-  xTaskCreate(myTaskB, "B", 4096, NULL, 1, NULL);
+
+  configA.queue = queueA;
+  configB.queue = queueB;
+  xTaskCreate(sensorTask, "A", 4096, &configA, 1, NULL);
+  xTaskCreate(sensorTask, "B", 4096, &configB, 1, NULL);
   xTaskCreate(comparatorTask, "C", 4096, NULL, 1, NULL);
 }
 
