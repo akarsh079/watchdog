@@ -1,6 +1,6 @@
 #include <Arduino.h>
 #include <Wire.h>
-#include <Adafruit_BMP280.h>
+#include "Sensor.h"
 // constants
 constexpr uint8_t STATUS_LED_PIN = 25;
 constexpr float FAULT_THRESHOLD_PA = 35.0f;
@@ -9,41 +9,10 @@ constexpr uint8_t BUS_A_SCL_PIN = 22;
 constexpr uint8_t BUS_B_SDA_PIN = 32; 
 constexpr uint8_t BUS_B_SCL_PIN = 33;  
 constexpr uint8_t SENSOR_ADDRESS = 0x77; 
-constexpr float MIN_VALID_PA = 30000.0f;
-constexpr float MAX_VALID_PA = 110000.0f;
+
 
 QueueHandle_t queueA;
 QueueHandle_t queueB;
-
-// classes
-struct Reading{
-  float pressure;
-  uint32_t timestampMS;
-  uint8_t sensorId;
-  bool valid;
-};
-
-class Sensor {
-public:
-  Sensor(TwoWire &bus, uint8_t id) : bmp_(&bus), id_(id), ready_(false) {}
-  bool begin(uint8_t address){ ready_ = bmp_.begin(address); return ready_; }
-  Reading read(){
-    if(!ready_){
-      return Reading{NAN, millis(), id_, false}; 
-    }
-    float p = bmp_.readPressure(); 
-    bool v = false;
-    if(!isnan(p) && MIN_VALID_PA <= p && p <= MAX_VALID_PA){
-      v = true;
-    }
-    return Reading{p, millis(), id_, v};
-  }
-  uint8_t id() const {return id_;}
-private:
-  Adafruit_BMP280 bmp_;
-  uint8_t id_;
-  bool ready_;
-};
 
 // sensors in use
 Sensor sensorA(Wire, 0);
