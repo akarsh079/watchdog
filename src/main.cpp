@@ -1,16 +1,25 @@
+// headers
 #include <Arduino.h>
 #include <Wire.h>
 #include "Sensor.h"
+#include "Stats.h"
+
 // constants
 constexpr uint8_t STATUS_LED_PIN = 25;
 constexpr float FAULT_THRESHOLD_PA = 35.0f;
-constexpr uint8_t BUS_A_SDA_PIN = 21; 
+constexpr uint8_t BUS_A_SDA_PIN = 21;
 constexpr uint8_t BUS_A_SCL_PIN = 22;
-constexpr uint8_t BUS_B_SDA_PIN = 32; 
-constexpr uint8_t BUS_B_SCL_PIN = 33;  
-constexpr uint8_t SENSOR_ADDRESS = 0x77; 
+constexpr uint8_t BUS_B_SDA_PIN = 32;
+constexpr uint8_t BUS_B_SCL_PIN = 33;
+constexpr uint8_t SENSOR_ADDRESS = 0x77;
+constexpr size_t CAL_SAMPLES = 60;
 
+// calibration sample arrays (file scope so they don't use the task's stack)
+float pA[CAL_SAMPLES];
+float pB[CAL_SAMPLES];
+float dP[CAL_SAMPLES];
 
+// queues
 QueueHandle_t queueA;
 QueueHandle_t queueB;
 
@@ -21,7 +30,7 @@ Sensor sensorB(Wire1, 1);
 struct SensorTaskConfig{
   Sensor *sensor;
   QueueHandle_t queue;
-  const char *name; 
+  const char *name;
 };
 
 SensorTaskConfig configA = {&sensorA, nullptr, "A"};
@@ -43,8 +52,23 @@ void sensorTask(void *param){
   }
 }
 
+// prints one calibration summary line in the required format
+void printStats(const char *label, const Stats &s){
+  Serial.printf("CAL %s: n=%u mean=%.2f std=%.2f min=%.2f max=%.2f\n",
+                label, (unsigned)s.count, s.mean, s.stdDev, s.minV, s.maxV);
+}
+
 void comparatorTask(void *param){
-  for(;;){
+  // begin
+  Serial.printf("CAL: collecting %u samples...\n", (unsigned)CAL_SAMPLES);
+
+  // collect samples
+  size_t c = 0;
+  for(size_t i = 0; i < 2 * CAL_SAMPLES; ++i){
+    if(c >= CAL_SAMPLES){
+      break;
+    }
+
     // receive Reading A
     Reading rA;
     if (xQueueReceive(queueA, &rA, portMAX_DELAY) != pdTRUE) {continue;}
@@ -56,15 +80,58 @@ void comparatorTask(void *param){
     // checks
     if(!rA.valid || !rB.valid){
       digitalWrite(STATUS_LED_PIN, HIGH);
+      if (!rA.valid){ Serial.println("FAULT: sensor A invalid");}
+      if (!rB.valid){ Serial.println("FAULT: sensor B invalid");}
+      continue;
+    }
+    //dp calculation
+    pA[c] = rA.pressure;
+    pB[c] = rB.pressure;
+    dP[c] = rB.pressure - rA.pressure;
+    ++c;
+  }
+
+  // declared before the if/else so the main loop can see it; stays 0 if calibration fails
+  float baseline = 0.0f;
+
+  //verify samples match number of expected samples
+  if(c < CAL_SAMPLES){
+    Serial.printf("CAL FAILED: only %u valid pairs\n", (unsigned)c);
+    digitalWrite(STATUS_LED_PIN, HIGH);
+  }
+  else{
+    // compute stats
+    Stats a = computeStats(pA, c);
+    Stats b = computeStats(pB, c);
+    Stats d = computeStats(dP, c);
+    baseline = d.mean;
+
+    // print results
+    printStats("pA", a);
+    printStats("pB", b);
+    printStats("dp", d);
+    Serial.printf("BASELINE dp = %.2f Pa\n", baseline);
+  }
+
+  // main loop
+  for(;;){
+    Reading rA;
+    if (xQueueReceive(queueA, &rA, portMAX_DELAY) != pdTRUE) {continue;}
+    Reading rB;
+    if (xQueueReceive(queueB, &rB, portMAX_DELAY) != pdTRUE) {continue;}
+
+    if(!rA.valid || !rB.valid){
+      digitalWrite(STATUS_LED_PIN, HIGH);
       if (!rA.valid){ Serial.println("FAULT: sensor A invalid"); }
       if (!rB.valid){ Serial.println("FAULT: sensor B invalid"); }
       continue;
     }
 
-    //dp calculation
-
     int32_t dt = static_cast<int32_t>(rB.timestampMS - rA.timestampMS);
     float dp = rB.pressure - rA.pressure;
+    float dpc = dp - baseline;   
+
+    
     if(fabsf(dp) > FAULT_THRESHOLD_PA){
       digitalWrite(STATUS_LED_PIN, HIGH);
     }
@@ -72,19 +139,9 @@ void comparatorTask(void *param){
       digitalWrite(STATUS_LED_PIN, LOW);
     }
 
-    //print statement
-    Serial.print("tA=");
-    Serial.print(rA.timestampMS);
-    Serial.print(" tB=");
-    Serial.print(rB.timestampMS);
-    Serial.print(" dt=");
-    Serial.print(dt);
-    Serial.print(" pA=");
-    Serial.print(rA.pressure);
-    Serial.print(" pB=");
-    Serial.print(rB.pressure);
-    Serial.print(" dp=");
-    Serial.println(dp);
+    Serial.printf("tA=%lu tB=%lu dt=%ld pA=%.2f pB=%.2f dp=%.2f dpc=%.2f\n",
+                  (unsigned long)rA.timestampMS, (unsigned long)rB.timestampMS, (long)dt,
+                  rA.pressure, rB.pressure, dp, dpc);
   }
 }
 
@@ -94,21 +151,15 @@ void scanI2C(TwoWire &bus, const char *busName){
     bus.beginTransmission(address);
     uint8_t result = bus.endTransmission();
     if(result == 0){
-      Serial.print(busName);
-      Serial.print(": 0x");
-      Serial.println(address, HEX);
+      Serial.printf("%s: 0x%02X\n", busName, address);
       ++count;
     }
   }
   if(count == 0){
-    Serial.print(busName);
-    Serial.println(": No I2C devices found - check wiring");
+    Serial.printf("%s: No I2C devices found - check wiring\n", busName);
   }
   else{
-    Serial.print(busName);
-    Serial.print(": Found ");
-    Serial.print(count);
-    Serial.println(" device(s)");
+    Serial.printf("%s: Found %u device(s)\n", busName, (unsigned)count);
   }
 }
 
