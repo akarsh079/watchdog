@@ -6,15 +6,21 @@
 
 // constants
 constexpr uint8_t STATUS_LED_PIN = 25;
-constexpr float FAULT_THRESHOLD_PA = 35.0f;
 constexpr uint8_t BUS_A_SDA_PIN = 21;
 constexpr uint8_t BUS_A_SCL_PIN = 22;
 constexpr uint8_t BUS_B_SDA_PIN = 32;
 constexpr uint8_t BUS_B_SCL_PIN = 33;
 constexpr uint8_t SENSOR_ADDRESS = 0x77;
 constexpr size_t CAL_SAMPLES = 60;
+constexpr size_t WARMUP_PAIRS = 20;
+constexpr float K_SIGMA = 5.0f;
+constexpr float SIGMA_FLOOR_PA = 2.0f;
+constexpr float DRIFT_MARGIN_PA = 10.0f;
+constexpr float MAX_BASELINE_PA = 200.0f;
+constexpr float MAX_CAL_STD_PA = 10.0f;
+constexpr float TEST_OFFSET_PA = 0.0f;   
 
-// calibration sample arrays (file scope so they don't use the task's stack)
+// calibration sample arrays 
 float pA[CAL_SAMPLES];
 float pB[CAL_SAMPLES];
 float dP[CAL_SAMPLES];
@@ -59,6 +65,15 @@ void printStats(const char *label, const Stats &s){
 }
 
 void comparatorTask(void *param){
+  // warm-up: discard the first readings so power-on effects stay out of the baseline
+  Serial.println("CAL: warming up...");
+  for(size_t i = 0; i < WARMUP_PAIRS; ++i){
+    Reading tmpA;
+    xQueueReceive(queueA, &tmpA, portMAX_DELAY);
+    Reading tmpB;
+    xQueueReceive(queueB, &tmpB, portMAX_DELAY);
+  }
+
   // begin
   Serial.printf("CAL: collecting %u samples...\n", (unsigned)CAL_SAMPLES);
 
@@ -91,13 +106,15 @@ void comparatorTask(void *param){
     ++c;
   }
 
-  // declared before the if/else so the main loop can see it; stays 0 if calibration fails
+  // declared before the if/else so the main loop can see them
   float baseline = 0.0f;
+  float tolerance = 0.0f;
+  bool calibrated = true;
 
   //verify samples match number of expected samples
   if(c < CAL_SAMPLES){
     Serial.printf("CAL FAILED: only %u valid pairs\n", (unsigned)c);
-    digitalWrite(STATUS_LED_PIN, HIGH);
+    calibrated = false;
   }
   else{
     // compute stats
@@ -106,20 +123,40 @@ void comparatorTask(void *param){
     Stats d = computeStats(dP, c);
     baseline = d.mean;
 
-    // print results
+    // print results (always, so a failed calibration can still be debugged)
     printStats("pA", a);
     printStats("pB", b);
     printStats("dp", d);
     Serial.printf("BASELINE dp = %.2f Pa\n", baseline);
+
+    // sanity checks: two healthy sensors are at most ~200 Pa apart, and noise should be small
+    if(fabsf(d.mean) > MAX_BASELINE_PA){
+      Serial.printf("CAL FAILED: baseline %.2f Pa out of range\n", d.mean);
+      calibrated = false;
+    }
+    if(d.stdDev > MAX_CAL_STD_PA){
+      Serial.printf("CAL FAILED: dp std %.2f Pa too noisy\n", d.stdDev);
+      calibrated = false;
+    }
+
+    // tolerance = noise allowance + drift allowance
+    tolerance = K_SIGMA * fmaxf(d.stdDev, SIGMA_FLOOR_PA) + DRIFT_MARGIN_PA;
   }
 
-  // main loop
+  if(!calibrated){
+    baseline = 0.0f;
+    digitalWrite(STATUS_LED_PIN, HIGH);
+  }
+  Serial.printf("TOLERANCE = %.2f Pa\n", tolerance);
+
+  // main loop (a task must never return)
   for(;;){
     Reading rA;
     if (xQueueReceive(queueA, &rA, portMAX_DELAY) != pdTRUE) {continue;}
     Reading rB;
     if (xQueueReceive(queueB, &rB, portMAX_DELAY) != pdTRUE) {continue;}
 
+    // check validity BEFORE doing any math with the pressures
     if(!rA.valid || !rB.valid){
       digitalWrite(STATUS_LED_PIN, HIGH);
       if (!rA.valid){ Serial.println("FAULT: sensor A invalid"); }
@@ -128,20 +165,15 @@ void comparatorTask(void *param){
     }
 
     int32_t dt = static_cast<int32_t>(rB.timestampMS - rA.timestampMS);
-    float dp = rB.pressure - rA.pressure;
-    float dpc = dp - baseline;   
+    float dp = (rB.pressure + TEST_OFFSET_PA) - rA.pressure;   // test hook: main loop only
+    float dpc = dp - baseline;                                 // baseline-corrected difference
 
-    
-    if(fabsf(dp) > FAULT_THRESHOLD_PA){
-      digitalWrite(STATUS_LED_PIN, HIGH);
-    }
-    else{
-      digitalWrite(STATUS_LED_PIN, LOW);
-    }
+    bool fault = !calibrated || fabsf(dpc) > tolerance;
+    digitalWrite(STATUS_LED_PIN, fault ? HIGH : LOW);
 
-    Serial.printf("tA=%lu tB=%lu dt=%ld pA=%.2f pB=%.2f dp=%.2f dpc=%.2f\n",
+    Serial.printf("tA=%lu tB=%lu dt=%ld pA=%.2f pB=%.2f dp=%.2f dpc=%.2f fault=%d\n",
                   (unsigned long)rA.timestampMS, (unsigned long)rB.timestampMS, (long)dt,
-                  rA.pressure, rB.pressure, dp, dpc);
+                  rA.pressure, rB.pressure, dp, dpc, fault ? 1 : 0);
   }
 }
 
