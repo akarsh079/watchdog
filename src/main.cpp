@@ -59,6 +59,7 @@ QueueHandle_t queueB;
 Sensor sensorA(Wire, 0);
 Sensor sensorB(Wire1, 1);
  
+// tasks
 struct SensorTaskConfig{
   Sensor *sensor;
   QueueHandle_t queue;
@@ -81,6 +82,43 @@ void sensorTask(void *param){
       Serial.println(uxQueueMessagesWaiting(cfg->queue));
     }
     vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(500));
+  }
+}
+
+void commandTask(void *param){
+  char buf[64];
+  size_t len = 0;
+  bool overflow = false;
+  for(;;){
+    while (Serial.available() > 0){
+      char c = (char)Serial.read();
+      if (c == '\r'){
+        continue;
+      }
+      else if (c == '\n'){
+        if(overflow == false && len > 0){
+          buf[len] = '\0';
+          Serial.printf("GOT: %s\n", buf);
+        }
+        else if(len == 0){
+          continue;
+        }
+        else if(overflow == true){
+          Serial.println("ERR line too long");
+        }
+        len = 0;
+        overflow = false;
+      }
+      else{
+        if(len < sizeof(buf) - 1){
+          buf[len++] = c;
+        }
+        else{
+          overflow = true;
+        }
+      }
+    }
+    vTaskDelay(pdMS_TO_TICKS(10));
   }
 }
  
@@ -305,6 +343,7 @@ void setup(){
   configB.queue = queueB;
   xTaskCreate(sensorTask, "A", 4096, &configA, 1, NULL);
   xTaskCreate(sensorTask, "B", 4096, &configB, 1, NULL);
+  xTaskCreate(commandTask, "Command", 4096, NULL, 1, NULL);
   xTaskCreate(comparatorTask, "C", 4096, NULL, 1, NULL);
 }
  
