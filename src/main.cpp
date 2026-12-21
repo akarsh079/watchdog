@@ -7,7 +7,7 @@
 //globals
 enum class FaultType { NONE, OFFSET, NOISE, DROPOUT };
 struct FaultConfig { FaultType type; char sensor; float value; };
-FaultConfig defaultFaultConfig = {FaultType::NONE, 'B', 0.0f};
+FaultConfig activeFaultConfig = {FaultType::NONE, 'B', 0.0f};
 SemaphoreHandle_t globalMutex;
  
 // constants
@@ -29,15 +29,6 @@ constexpr size_t MAX_WORDS = 5;
 // debouncing: a fault must persist before it is set, and stay gone before it is cleared
 constexpr size_t N_SET = 3;      // 3 bad readings in a row (1.5 s) -> FAULT
 constexpr size_t N_CLEAR = 6;    // 6 good readings in a row (3 s)  -> OK
- 
-// test hooks (applied only inside the test window, main loop only)
-// Run A: TEST_OFFSET_PA = 30.0f, TEST_INVALID_B = false
-// Run B: TEST_OFFSET_PA = 0.0f,  TEST_INVALID_B = true
-// Final: TEST_OFFSET_PA = 0.0f,  TEST_INVALID_B = false
-constexpr float TEST_OFFSET_PA = 0.0f;
-constexpr bool TEST_INVALID_B = false;
-constexpr uint32_t TEST_START_MS = 60000;
-constexpr uint32_t TEST_END_MS = 70000;
  
 // state
 enum class SystemState {OK, FAULT, CAL_FAILED};
@@ -91,6 +82,17 @@ void sensorTask(void *param){
     vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(500));
   }
 }
+
+// ---- Serial command protocol (one command per line, uppercase) ----
+// PING | CLEAR | INJECT <A|B> OFFSET <Pa> | INJECT <A|B> NOISE <Pa>
+// INJECT <A|B> DROPOUT
+// One fault at a time; applied in main loop only (not during calibration).
+// Reply (one per line): ACK <command>  = accepted and applied
+//                       ERR <CODE>     = rejected, nothing changed
+// ERR codes: UNKNOWN_COMMAND, WRONG_WORD_COUNT, BAD_SENSOR, BAD_TYPE,
+//            BAD_NUMBER (not a number, or NOISE <= 0), LINE_TOO_LONG
+// Detection is a separate EVENT ... FAULT_SET line, ~1.0-1.5 s after ACK.
+// -------------------------------------------------------------------
  
 void handleCommand(char* line){
   char *words[MAX_WORDS];
@@ -111,7 +113,7 @@ void handleCommand(char* line){
     }
     else{
       xSemaphoreTake(globalMutex, portMAX_DELAY);
-      defaultFaultConfig.type = FaultType::NONE;
+      activeFaultConfig.type = FaultType::NONE;
       xSemaphoreGive(globalMutex);
       Serial.println("ACK CLEAR");
     }
@@ -145,7 +147,7 @@ void handleCommand(char* line){
       else{
         FaultConfig localFaultConfig = {FaultType::DROPOUT, words[1][0], 0.0f};
         xSemaphoreTake(globalMutex, portMAX_DELAY);
-        defaultFaultConfig = localFaultConfig;
+        activeFaultConfig = localFaultConfig;
         xSemaphoreGive(globalMutex);
         Serial.printf("ACK INJECT %s DROPOUT\n", words[1]);
       }
@@ -167,7 +169,7 @@ void handleCommand(char* line){
           localFaultConfig.type = FaultType::NOISE;
         }
         xSemaphoreTake(globalMutex, portMAX_DELAY);
-        defaultFaultConfig = localFaultConfig;
+        activeFaultConfig = localFaultConfig;
         xSemaphoreGive(globalMutex);
  
         Serial.printf("ACK INJECT %s %s %.2f\n", words[1], words[2], v);
@@ -318,7 +320,7 @@ void comparatorTask(void *param){
     if (xQueueReceive(queueB, &rB, portMAX_DELAY) != pdTRUE) {continue;}
  
     xSemaphoreTake(globalMutex, portMAX_DELAY);
-    FaultConfig localFaultConfig = defaultFaultConfig;
+    FaultConfig localFaultConfig = activeFaultConfig;
     xSemaphoreGive(globalMutex);
  
     Reading *target = (localFaultConfig.sensor == 'A') ? &rA : &rB;
@@ -336,13 +338,6 @@ void comparatorTask(void *param){
     }
  
     int32_t dt = static_cast<int32_t>(rB.timestampMS - rA.timestampMS);
- 
-    // test window: simulate a fault on sensor B for 10 seconds
-    bool inTest = (rB.timestampMS >= TEST_START_MS && rB.timestampMS < TEST_END_MS);
-    if(inTest){
-      rB.pressure += TEST_OFFSET_PA;
-      if(TEST_INVALID_B){rB.valid = false;}
-    }
  
     // check validity BEFORE doing any math with the pressures
     float dp = NAN;
