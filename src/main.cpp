@@ -18,6 +18,7 @@ constexpr float SIGMA_FLOOR_PA = 2.0f;
 constexpr float DRIFT_MARGIN_PA = 10.0f;
 constexpr float MAX_BASELINE_PA = 200.0f;
 constexpr float MAX_CAL_STD_PA = 10.0f;
+constexpr size_t MAX_WORDS = 5;
  
 // debouncing: a fault must persist before it is set, and stay gone before it is cleared
 constexpr size_t N_SET = 3;      // 3 bad readings in a row (1.5 s) -> FAULT
@@ -85,6 +86,79 @@ void sensorTask(void *param){
   }
 }
 
+void handleCommand(char* line){
+  char *words[MAX_WORDS];
+  size_t count = 0;
+
+  char *tok = strtok(line, " ");
+  while (tok != NULL && count < MAX_WORDS) {
+    words[count] = tok;
+    count++;
+    tok = strtok(NULL, " ");
+  }
+  if(count == 0){
+    return;
+  }
+  if(strcmp(words[0], "CLEAR") == 0){
+    if(count != 1){
+      Serial.println("ERR wrong word count");
+    }
+    else{
+      Serial.println("PARSED CLEAR");
+    }
+  }
+  else if(strcmp(words[0], "PING") == 0){
+    if(count != 1){
+      Serial.println("ERR wrong word count");
+    }
+    else{
+      Serial.println("PARSED PING");
+    }
+  }
+  else if(strcmp(words[0], "INJECT") == 0){
+    if(count < 3){
+      Serial.println("ERR wrong word count");
+      return;
+    }
+    if(!(strcmp(words[1], "A") == 0 || strcmp(words[1], "B") == 0)){
+      Serial.println("ERR bad sensor");
+      return;
+    }
+    if(!(strcmp(words[2], "OFFSET") == 0 || strcmp(words[2], "NOISE") == 0 || strcmp(words[2], "DROPOUT") == 0)){
+      Serial.println("ERR bad type");
+      return;
+    }
+
+    if(strcmp(words[2], "DROPOUT") == 0){
+      if(count != 3){
+        Serial.println("ERR wrong word count");
+      }
+      else{
+        Serial.printf("PARSED INJECT sensor=%s type=DROPOUT\n", words[1]);
+      }
+      return;
+    }
+    else if(strcmp(words[2], "NOISE") == 0 || strcmp(words[2], "OFFSET") == 0){
+      if(count != 4){
+        Serial.println("ERR wrong word count");
+      }
+      else{
+        char *end; 
+        float v = strtof(words[3], &end);
+        if((end == words[3] || *end != '\0') || (strcmp(words[2], "NOISE") == 0 && v <= 0)){
+          Serial.println("ERR bad number");
+          return;
+        }
+        Serial.printf("PARSED INJECT sensor=%s type=%s value=%.2f\n", words[1], words[2], v);
+      }
+      return;
+    }
+  }
+  else{
+    Serial.println("ERR unknown command");
+  }
+}
+
 void commandTask(void *param){
   char buf[64];
   size_t len = 0;
@@ -98,10 +172,7 @@ void commandTask(void *param){
       else if (c == '\n'){
         if(overflow == false && len > 0){
           buf[len] = '\0';
-          Serial.printf("GOT: %s\n", buf);
-        }
-        else if(len == 0){
-          continue;
+          handleCommand(buf);
         }
         else if(overflow == true){
           Serial.println("ERR line too long");
