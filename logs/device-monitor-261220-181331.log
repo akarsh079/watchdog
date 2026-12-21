@@ -1,0 +1,289 @@
+18:13:39.400 > CAL: collecting 60 samples...
+18:14:09.400 > CAL pA: n=60 mean=101082.66 std=1.95 min=101078.16 max=101086.59
+18:14:09.406 > CAL pB: n=60 mean=101064.93 std=2.38 min=101059.82 max=101069.70
+18:14:09.411 > CAL dp: n=60 mean=-17.73 std=2.56 min=-24.30 max=-10.55
+18:14:09.414 > BASELINE dp = -17.73 Pa
+18:14:09.417 > TOLERANCE = 22.81 Pa
+18:14:09.900 > DATA t=40273 dt=0 pA=101083.23 pB=101064.88 dp=-18.35 dpc=-0.62 tol=22.81 bad=0 state=OK
+18:14:10.400 > DATA t=40773 dt=0 pA=101083.78 pB=101067.50 dp=-16.28 dpc=1.45 tol=22.81 bad=0 state=OK
+18:14:10.900 > DATA t=41273 dt=0 pA=101084.92 pB=101066.94 dp=-17.98 dpc=-0.25 tol=22.81 bad=0 state=OK
+18:14:11.400 > DATA t=41773 dt=0 pA=101082.84 pB=101069.22 dp=-13.62 dpc=4.11 tol=22.81 bad=0 state=OK
+18:14:11.900 > DATA t=42273 dt=0 pA=101084.44 pB=101070.78 dp=-13.66 dpc=4.07 tol=22.81 bad=0 state=OK
+18:14:12.399 > DATA t=42773 dt=0 pA=101084.05 pB=101068.02 dp=-16.03 dpc=1.70 tol=22.81 bad=0 state=OK
+18:14:12.899 > DATA t=43273 dt=0 pA=101083.88 pB=101068.31 dp=-15.57 dpc=2.16 tol=22.81 bad=0 state=OK
+18:14:13.399 > DATA t=43773 dt=0 pA=101085.75 pB=101066.64 dp=-19.11 dpc=-1.38 tol=22.81 bad=0 state=OK
+18:14:13.899 > DATA t=44273 dt=0 pA=101084.44 pB=101064.01 dp=-20.43 dpc=-2.70 tol=22.81 bad=0 state=OK
+18:14:14.399 > DATA t=44773 dt=0 pA=101086.23 pB=101069.73 dp=-16.50 dpc=1.23 tol=22.81 bad=0 state=OK
+18:14:14.899 > DATA t=45273 dt=0 pA=101087.64 pB=101068.53 dp=-19.11 dpc=-1.38 tol=22.81 bad=0 state=OK
+18:14:15.399 > DATA t=45773 dt=0 pA=101082.58 pB=101065.55 dp=-17.03 dpc=0.70 tol=22.81 bad=0 state=OK
+18:14:15.899 > DATA t=46273 dt=0 pA=101082.41 pB=101065.73 dp=-16.67 dpc=1.06 tol=22.81 bad=0 state=OK
+18:14:16.400 > DATA t=46773 dt=0 pA=101085.52 pB=101069.01 dp=-16.51 dpc=1.22 tol=22.81 bad=0 state=OK
+18:14:16.899 > DATA t=47273 dt=0 pA=101083.72 pB=101072.32 dp=-11.40 dpc=6.33 tol=22.81 bad=0 state=OK
+18:14:17.399 > DATA t=47773 dt=0 pA=101085.19 pB=101072.16 dp=-13.03 dpc=4.70 tol=22.81 bad=0 state=OK
+18:14:17.899 > DATA t=48273 dt=0 pA=101083.39 pB=101067.80 dp=-15.59 dpc=2.14 tol=22.81 bad=0 state=OK
+18:14:18.399 > DATA t=48773 dt=0 pA=101085.36 pB=101068.66 dp=-16.70 dpc=1.03 tol=22.81 bad=0 state=OK
+18:14:18.899 > DATA t=49273 dt=0 pA=101082.14 pB=101069.39 dp=-12.75 dpc=4.98 tol=22.81 bad=0 state=OK
+18:14:19.399 > DATA t=49773 dt=0 pA=101083.88 pB=101064.35 dp=-19.53 dpc=-1.80 tol=22.81 bad=0 state=OK
+18:14:19.899 > DATA t=50273 dt=0 pA=101083.78 pB=101064.05 dp=-19.73 dpc=-2.00 tol=22.81 bad=0 state=OK
+18:14:20.399 > DATA t=50773 dt=0 pA=101086.56 pB=101069.73 dp=-16.83 dpc=0.90 tol=22.81 bad=0 state=OK
+18:14:20.899 > DATA t=51273 dt=0 pA=101085.84 pB=101070.42 dp=-15.42 dpc=2.31 tol=22.81 bad=0 state=OK
+18:14:21.399 > DATA t=51773 dt=0 pA=101086.33 pB=101069.88 dp=-16.45 dpc=1.28 tol=22.81 bad=0 state=OK
+18:14:21.899 > DATA t=52273 dt=0 pA=101085.09 pB=101066.77 dp=-18.33 dpc=-0.60 tol=22.81 bad=0 state=OK
+18:14:22.399 > DATA t=52773 dt=0 pA=101087.97 pB=101068.54 dp=-19.43 dpc=-1.70 tol=22.81 bad=0 state=OK
+18:14:22.899 > DATA t=53273 dt=0 pA=101086.23 pB=101068.71 dp=-17.52 dpc=0.21 tol=22.81 bad=0 state=OK
+18:14:23.399 > DATA t=53773 dt=0 pA=101085.25 pB=101069.23 dp=-16.02 dpc=1.71 tol=22.81 bad=0 state=OK
+18:14:23.899 > DATA t=54273 dt=0 pA=101085.19 pB=101067.20 dp=-17.98 dpc=-0.25 tol=22.81 bad=0 state=OK
+18:14:24.399 > DATA t=54773 dt=0 pA=101085.58 pB=101062.69 dp=-22.89 dpc=-5.16 tol=22.81 bad=0 state=OK
+18:14:24.899 > DATA t=55273 dt=0 pA=101086.73 pB=101068.36 dp=-18.37 dpc=-0.64 tol=22.81 bad=0 state=OK
+18:14:25.399 > DATA t=55773 dt=0 pA=101085.36 pB=101068.20 dp=-17.16 dpc=0.57 tol=22.81 bad=0 state=OK
+18:14:25.899 > DATA t=56273 dt=0 pA=101083.06 pB=101071.12 dp=-11.94 dpc=5.79 tol=22.81 bad=0 state=OK
+18:14:26.399 > DATA t=56773 dt=0 pA=101086.27 pB=101068.71 dp=-17.55 dpc=0.18 tol=22.81 bad=0 state=OK
+18:14:26.899 > DATA t=57273 dt=0 pA=101086.33 pB=101067.84 dp=-18.48 dpc=-0.75 tol=22.81 bad=0 state=OK
+18:14:27.399 > DATA t=57773 dt=0 pA=101087.91 pB=101068.41 dp=-19.50 dpc=-1.77 tol=22.81 bad=0 state=OK
+18:14:27.899 > DATA t=58273 dt=0 pA=101085.84 pB=101071.18 dp=-14.66 dpc=3.07 tol=22.81 bad=0 state=OK
+18:14:28.399 > DATA t=58773 dt=0 pA=101085.12 pB=101067.68 dp=-17.45 dpc=0.29 tol=22.81 bad=0 state=OK
+18:14:28.899 > DATA t=59273 dt=0 pA=101086.77 pB=101070.30 dp=-16.46 dpc=1.27 tol=22.81 bad=0 state=OK
+18:14:29.399 > DATA t=59773 dt=0 pA=101086.77 pB=101066.81 dp=-19.95 dpc=-2.22 tol=22.81 bad=0 state=OK
+18:14:29.899 > DATA t=60273 dt=0 pA=101086.07 pB=101066.34 dp=-19.73 dpc=-2.00 tol=22.81 bad=0 state=OK
+18:14:30.399 > DATA t=60773 dt=0 pA=101086.27 pB=101069.96 dp=-16.30 dpc=1.43 tol=22.81 bad=0 state=OK
+18:14:30.899 > DATA t=61273 dt=0 pA=101086.01 pB=101068.54 dp=-17.47 dpc=0.26 tol=22.81 bad=0 state=OK
+18:14:31.399 > DATA t=61773 dt=0 pA=101085.19 pB=101069.39 dp=-15.80 dpc=1.93 tol=22.81 bad=0 state=OK
+18:14:31.899 > DATA t=62273 dt=0 pA=101086.50 pB=101071.64 dp=-14.86 dpc=2.87 tol=22.81 bad=0 state=OK
+18:14:32.399 > DATA t=62773 dt=0 pA=101085.36 pB=101071.86 dp=-13.50 dpc=4.23 tol=22.81 bad=0 state=OK
+18:14:32.899 > DATA t=63273 dt=0 pA=101082.90 pB=101070.82 dp=-12.08 dpc=5.65 tol=22.81 bad=0 state=OK
+18:14:33.399 > DATA t=63773 dt=0 pA=101086.17 pB=101069.10 dp=-17.07 dpc=0.66 tol=22.81 bad=0 state=OK
+18:14:33.899 > DATA t=64273 dt=0 pA=101083.66 pB=101072.73 dp=-10.93 dpc=6.80 tol=22.81 bad=0 state=OK
+18:14:34.399 > DATA t=64773 dt=0 pA=101083.98 pB=101070.27 dp=-13.72 dpc=4.01 tol=22.81 bad=0 state=OK
+18:14:34.899 > DATA t=65273 dt=0 pA=101086.83 pB=101072.38 dp=-14.45 dpc=3.28 tol=22.81 bad=0 state=OK
+18:14:35.399 > DATA t=65773 dt=0 pA=101082.84 pB=101072.38 dp=-10.46 dpc=7.27 tol=22.81 bad=0 state=OK
+18:14:35.899 > DATA t=66273 dt=0 pA=101084.86 pB=101068.71 dp=-16.15 dpc=1.58 tol=22.81 bad=0 state=OK
+18:14:36.399 > DATA t=66773 dt=0 pA=101088.06 pB=101067.68 dp=-20.38 dpc=-2.65 tol=22.81 bad=0 state=OK
+18:14:36.899 > DATA t=67273 dt=0 pA=101086.33 pB=101068.06 dp=-18.27 dpc=-0.54 tol=22.81 bad=0 state=OK
+18:14:37.399 > DATA t=67773 dt=0 pA=101085.68 pB=101067.22 dp=-18.46 dpc=-0.73 tol=22.81 bad=0 state=OK
+18:14:37.899 > DATA t=68273 dt=0 pA=101086.33 pB=101070.82 dp=-15.51 dpc=2.22 tol=22.81 bad=0 state=OK
+18:14:38.399 > DATA t=68773 dt=0 pA=101084.86 pB=101067.03 dp=-17.83 dpc=-0.10 tol=22.81 bad=0 state=OK
+18:14:38.899 > DATA t=69273 dt=0 pA=101081.09 pB=101070.31 dp=-10.78 dpc=6.95 tol=22.81 bad=0 state=OK
+18:14:39.399 > DATA t=69773 dt=0 pA=101088.56 pB=101070.13 dp=-18.43 dpc=-0.70 tol=22.81 bad=0 state=OK
+18:14:39.899 > DATA t=70273 dt=0 pA=101083.81 pB=101069.45 dp=-14.36 dpc=3.37 tol=22.81 bad=0 state=OK
+18:14:40.399 > DATA t=70773 dt=0 pA=101085.94 pB=101062.34 dp=-23.60 dpc=-5.87 tol=22.81 bad=0 state=OK
+18:14:40.899 > DATA t=71273 dt=0 pA=101083.66 pB=101063.77 dp=-19.89 dpc=-2.16 tol=22.81 bad=0 state=OK
+18:14:41.399 > DATA t=71773 dt=0 pA=101084.38 pB=101066.39 dp=-17.98 dpc=-0.25 tol=22.81 bad=0 state=OK
+18:14:41.899 > DATA t=72273 dt=0 pA=101083.98 pB=101065.66 dp=-18.33 dpc=-0.60 tol=22.81 bad=0 state=OK
+18:14:42.399 > DATA t=72773 dt=0 pA=101087.08 pB=101067.94 dp=-19.14 dpc=-1.41 tol=22.81 bad=0 state=OK
+18:14:42.899 > DATA t=73273 dt=0 pA=101084.95 pB=101068.92 dp=-16.03 dpc=1.70 tol=22.81 bad=0 state=OK
+18:14:43.399 > DATA t=73773 dt=0 pA=101086.86 pB=101072.42 dp=-14.44 dpc=3.29 tol=22.81 bad=0 state=OK
+18:14:43.899 > DATA t=74273 dt=0 pA=101087.58 pB=101072.39 dp=-15.19 dpc=2.54 tol=22.81 bad=0 state=OK
+18:14:44.399 > DATA t=74773 dt=0 pA=101087.67 pB=101069.97 dp=-17.70 dpc=0.03 tol=22.81 bad=0 state=OK
+18:14:44.899 > DATA t=75273 dt=0 pA=101088.39 pB=101070.13 dp=-18.26 dpc=-0.53 tol=22.81 bad=0 state=OK
+18:14:45.399 > DATA t=75773 dt=0 pA=101085.38 pB=101064.97 dp=-20.41 dpc=-2.68 tol=22.81 bad=0 state=OK
+18:14:45.899 > DATA t=76273 dt=0 pA=101087.74 pB=101072.42 dp=-15.32 dpc=2.41 tol=22.81 bad=0 state=OK
+18:14:46.399 > DATA t=76773 dt=0 pA=101083.23 pB=101070.49 dp=-12.73 dpc=5.00 tol=22.81 bad=0 state=OK
+18:14:46.899 > DATA t=77273 dt=0 pA=101085.94 pB=101064.80 dp=-21.14 dpc=-3.41 tol=22.81 bad=0 state=OK
+18:14:47.399 > DATA t=77773 dt=0 pA=101087.25 pB=101069.11 dp=-18.14 dpc=-0.41 tol=22.81 bad=0 state=OK
+18:14:47.579 > ACK PING
+18:14:47.899 > DATA t=78273 dt=0 pA=101088.06 pB=101068.25 dp=-19.81 dpc=-2.08 tol=22.81 bad=0 state=OK
+18:14:48.399 > DATA t=78773 dt=0 pA=101085.45 pB=101067.22 dp=-18.23 dpc=-0.50 tol=22.81 bad=0 state=OK
+18:14:48.899 > DATA t=79273 dt=0 pA=101086.92 pB=101068.42 dp=-18.50 dpc=-0.77 tol=22.81 bad=0 state=OK
+18:14:49.399 > DATA t=79773 dt=0 pA=101085.52 pB=101071.01 dp=-14.51 dpc=3.22 tol=22.81 bad=0 state=OK
+18:14:49.899 > DATA t=80273 dt=0 pA=101083.32 pB=101067.95 dp=-15.37 dpc=2.36 tol=22.81 bad=0 state=OK
+18:14:50.399 > DATA t=80773 dt=0 pA=101086.59 pB=101066.10 dp=-20.49 dpc=-2.76 tol=22.81 bad=0 state=OK
+18:14:50.899 > DATA t=81273 dt=0 pA=101086.20 pB=101069.33 dp=-16.88 dpc=0.86 tol=22.81 bad=0 state=OK
+18:14:51.399 > DATA t=81773 dt=0 pA=101084.73 pB=101068.52 dp=-16.22 dpc=1.51 tol=22.81 bad=0 state=OK
+18:14:51.899 > DATA t=82273 dt=0 pA=101086.69 pB=101069.50 dp=-17.19 dpc=0.54 tol=22.81 bad=0 state=OK
+18:14:52.399 > DATA t=82773 dt=0 pA=101084.30 pB=101067.95 dp=-16.35 dpc=1.38 tol=22.81 bad=0 state=OK
+18:14:52.561 > ACK INJECT A OFFSET 60.00
+18:14:52.899 > DATA t=83273 dt=0 pA=101146.76 pB=101070.02 dp=-76.74 dpc=-59.01 tol=22.81 bad=1 state=OK
+18:14:53.399 > DATA t=83773 dt=0 pA=101145.12 pB=101066.23 dp=-78.89 dpc=-61.16 tol=22.81 bad=2 state=OK
+18:14:53.899 > EVENT t=84273 FAULT_SET reason=DISAGREE dpc=-62.66 tol=22.81
+18:14:53.901 > DATA t=84273 dt=0 pA=101147.18 pB=101066.79 dp=-80.39 dpc=-62.66 tol=22.81 bad=3 state=FAULT
+18:14:54.399 > DATA t=84773 dt=0 pA=101145.88 pB=101069.33 dp=-76.55 dpc=-58.82 tol=22.81 bad=4 state=FAULT
+18:14:54.899 > DATA t=85273 dt=0 pA=101146.04 pB=101066.05 dp=-79.99 dpc=-62.26 tol=22.81 bad=5 state=FAULT
+18:14:55.399 > DATA t=85773 dt=0 pA=101148.16 pB=101071.23 dp=-76.94 dpc=-59.21 tol=22.81 bad=6 state=FAULT
+18:14:55.899 > DATA t=86273 dt=0 pA=101147.34 pB=101068.17 dp=-79.17 dpc=-61.44 tol=22.81 bad=7 state=FAULT
+18:14:56.399 > DATA t=86773 dt=0 pA=101145.61 pB=101071.27 dp=-74.34 dpc=-56.61 tol=22.81 bad=8 state=FAULT
+18:14:56.899 > DATA t=87273 dt=0 pA=101145.88 pB=101067.87 dp=-78.01 dpc=-60.28 tol=22.81 bad=9 state=FAULT
+18:14:57.399 > DATA t=87773 dt=0 pA=101144.95 pB=101069.77 dp=-75.19 dpc=-57.46 tol=22.81 bad=10 state=FAULT
+18:14:57.899 > DATA t=88273 dt=0 pA=101146.43 pB=101067.52 dp=-78.91 dpc=-61.18 tol=22.81 bad=11 state=FAULT
+18:14:58.399 > DATA t=88773 dt=0 pA=101148.39 pB=101070.92 dp=-77.47 dpc=-59.74 tol=22.81 bad=12 state=FAULT
+18:14:58.899 > DATA t=89273 dt=0 pA=101147.02 pB=101069.72 dp=-77.30 dpc=-59.57 tol=22.81 bad=13 state=FAULT
+18:14:59.399 > DATA t=89773 dt=0 pA=101147.52 pB=101071.06 dp=-76.45 dpc=-58.72 tol=22.81 bad=14 state=FAULT
+18:14:59.899 > DATA t=90273 dt=0 pA=101146.76 pB=101073.38 dp=-73.38 dpc=-55.64 tol=22.81 bad=15 state=FAULT
+18:15:00.158 > ACK CLEAR
+18:15:00.399 > DATA t=90773 dt=0 pA=101085.38 pB=101071.27 dp=-14.11 dpc=3.62 tol=22.81 bad=0 state=FAULT
+18:15:00.899 > DATA t=91273 dt=0 pA=101086.27 pB=101072.52 dp=-13.75 dpc=3.98 tol=22.81 bad=0 state=FAULT
+18:15:01.399 > DATA t=91773 dt=0 pA=101083.48 pB=101069.59 dp=-13.90 dpc=3.83 tol=22.81 bad=0 state=FAULT
+18:15:01.899 > DATA t=92273 dt=0 pA=101086.27 pB=101068.90 dp=-17.37 dpc=0.36 tol=22.81 bad=0 state=FAULT
+18:15:02.399 > DATA t=92773 dt=0 pA=101086.92 pB=101071.88 dp=-15.04 dpc=2.69 tol=22.81 bad=0 state=FAULT
+18:15:02.898 > EVENT t=93273 FAULT_CLEAR
+18:15:02.899 > DATA t=93273 dt=0 pA=101086.76 pB=101070.80 dp=-15.96 dpc=1.77 tol=22.81 bad=0 state=OK
+18:15:03.398 > DATA t=93773 dt=0 pA=101087.58 pB=101071.19 dp=-16.39 dpc=1.34 tol=22.81 bad=0 state=OK
+18:15:03.898 > DATA t=94273 dt=0 pA=101085.94 pB=101069.64 dp=-16.30 dpc=1.43 tol=22.81 bad=0 state=OK
+18:15:04.399 > DATA t=94773 dt=0 pA=101089.21 pB=101070.33 dp=-18.88 dpc=-1.15 tol=22.81 bad=0 state=OK
+18:15:04.429 > ACK INJECT B OFFSET 60.00
+18:15:04.898 > DATA t=95273 dt=0 pA=101086.33 pB=101131.20 dp=44.88 dpc=62.61 tol=22.81 bad=1 state=OK
+18:15:05.399 > DATA t=95773 dt=0 pA=101084.70 pB=101127.57 dp=42.88 dpc=60.61 tol=22.81 bad=2 state=OK
+18:15:05.898 > EVENT t=96273 FAULT_SET reason=DISAGREE dpc=61.56 tol=22.81
+18:15:05.901 > DATA t=96273 dt=0 pA=101086.50 pB=101130.33 dp=43.83 dpc=61.56 tol=22.81 bad=3 state=FAULT
+18:15:06.398 > DATA t=96773 dt=0 pA=101085.75 pB=101130.63 dp=44.88 dpc=62.61 tol=22.81 bad=4 state=FAULT
+18:15:06.898 > DATA t=97273 dt=0 pA=101087.48 pB=101128.27 dp=40.79 dpc=58.52 tol=22.81 bad=5 state=FAULT
+18:15:07.398 > DATA t=97773 dt=0 pA=101087.74 pB=101127.52 dp=39.77 dpc=57.50 tol=22.81 bad=6 state=FAULT
+18:15:07.899 > DATA t=98273 dt=0 pA=101086.27 pB=101130.50 dp=44.23 dpc=61.96 tol=22.81 bad=7 state=FAULT
+18:15:08.398 > DATA t=98773 dt=0 pA=101086.89 pB=101127.70 dp=40.81 dpc=58.54 tol=22.81 bad=8 state=FAULT
+18:15:08.898 > DATA t=99273 dt=0 pA=101083.16 pB=101130.80 dp=47.65 dpc=65.38 tol=22.81 bad=9 state=FAULT
+18:15:09.088 > ACK CLEAR
+18:15:09.398 > DATA t=99773 dt=0 pA=101086.17 pB=101069.77 dp=-16.40 dpc=1.33 tol=22.81 bad=0 state=FAULT
+18:15:09.898 > DATA t=100273 dt=0 pA=101085.68 pB=101068.61 dp=-17.07 dpc=0.66 tol=22.81 bad=0 state=FAULT
+18:15:10.398 > DATA t=100773 dt=0 pA=101084.80 pB=101068.38 dp=-16.41 dpc=1.32 tol=22.81 bad=0 state=FAULT
+18:15:10.898 > DATA t=101273 dt=0 pA=101083.48 pB=101070.16 dp=-13.33 dpc=4.40 tol=22.81 bad=0 state=FAULT
+18:15:11.398 > DATA t=101773 dt=0 pA=101086.17 pB=101072.91 dp=-13.26 dpc=4.47 tol=22.81 bad=0 state=FAULT
+18:15:11.898 > EVENT t=102273 FAULT_CLEAR
+18:15:11.898 > DATA t=102273 dt=0 pA=101087.16 pB=101065.33 dp=-21.83 dpc=-4.10 tol=22.81 bad=0 state=OK
+18:15:12.398 > DATA t=102773 dt=0 pA=101088.56 pB=101072.36 dp=-16.20 dpc=1.53 tol=22.81 bad=0 state=OK
+18:15:12.898 > DATA t=103273 dt=0 pA=101087.02 pB=101070.80 dp=-16.22 dpc=1.51 tol=22.81 bad=0 state=OK
+18:15:13.398 > DATA t=103773 dt=0 pA=101086.59 pB=101069.25 dp=-17.34 dpc=0.39 tol=22.81 bad=0 state=OK
+18:15:13.899 > DATA t=104273 dt=0 pA=101087.58 pB=101070.92 dp=-16.66 dpc=1.07 tol=22.81 bad=0 state=OK
+18:15:14.299 > ACK INJECT A DROPOUT
+18:15:14.398 > DATA t=104773 dt=0 pA=101086.59 pB=101071.16 dp=nan dpc=nan tol=22.81 bad=1 state=OK
+18:15:14.898 > DATA t=105273 dt=0 pA=101091.90 pB=101071.31 dp=nan dpc=nan tol=22.81 bad=2 state=OK
+18:15:15.398 > EVENT t=105773 FAULT_SET reason=INVALID_A dpc=nan tol=22.81
+18:15:15.401 > DATA t=105773 dt=0 pA=101086.59 pB=101074.81 dp=nan dpc=nan tol=22.81 bad=3 state=FAULT
+18:15:15.898 > DATA t=106273 dt=0 pA=101088.79 pB=101071.84 dp=nan dpc=nan tol=22.81 bad=4 state=FAULT
+18:15:16.398 > DATA t=106773 dt=0 pA=101086.83 pB=101070.11 dp=nan dpc=nan tol=22.81 bad=5 state=FAULT
+18:15:16.898 > DATA t=107273 dt=0 pA=101090.52 pB=101073.55 dp=nan dpc=nan tol=22.81 bad=6 state=FAULT
+18:15:17.398 > DATA t=107773 dt=0 pA=101085.94 pB=101074.42 dp=nan dpc=nan tol=22.81 bad=7 state=FAULT
+18:15:17.898 > DATA t=108273 dt=0 pA=101085.84 pB=101069.41 dp=nan dpc=nan tol=22.81 bad=8 state=FAULT
+18:15:18.398 > DATA t=108773 dt=0 pA=101088.30 pB=101071.83 dp=nan dpc=nan tol=22.81 bad=9 state=FAULT
+18:15:18.898 > DATA t=109273 dt=0 pA=101088.39 pB=101072.99 dp=nan dpc=nan tol=22.81 bad=10 state=FAULT
+18:15:19.398 > DATA t=109773 dt=0 pA=101087.74 pB=101070.92 dp=nan dpc=nan tol=22.81 bad=11 state=FAULT
+18:15:19.900 > DATA t=110273 dt=0 pA=101088.56 pB=101070.80 dp=nan dpc=nan tol=22.81 bad=12 state=FAULT
+18:15:20.398 > DATA t=110773 dt=0 pA=101088.89 pB=101072.88 dp=nan dpc=nan tol=22.81 bad=13 state=FAULT
+18:15:20.758 > ACK CLEAR
+18:15:20.898 > DATA t=111273 dt=0 pA=101086.66 pB=101072.17 dp=-14.48 dpc=3.25 tol=22.81 bad=0 state=FAULT
+18:15:21.398 > DATA t=111773 dt=0 pA=101087.16 pB=101069.89 dp=-17.27 dpc=0.46 tol=22.81 bad=0 state=FAULT
+18:15:21.898 > DATA t=112273 dt=0 pA=101088.62 pB=101072.86 dp=-15.77 dpc=1.96 tol=22.81 bad=0 state=FAULT
+18:15:22.398 > DATA t=112773 dt=0 pA=101087.74 pB=101069.68 dp=-18.06 dpc=-0.33 tol=22.81 bad=0 state=FAULT
+18:15:22.898 > DATA t=113273 dt=0 pA=101089.94 pB=101071.96 dp=-17.98 dpc=-0.25 tol=22.81 bad=0 state=FAULT
+18:15:23.398 > EVENT t=113773 FAULT_CLEAR
+18:15:23.398 > DATA t=113773 dt=0 pA=101088.45 pB=101071.14 dp=-17.31 dpc=0.42 tol=22.81 bad=0 state=OK
+18:15:23.898 > DATA t=114273 dt=0 pA=101088.23 pB=101071.44 dp=-16.80 dpc=0.93 tol=22.81 bad=0 state=OK
+18:15:24.398 > DATA t=114773 dt=0 pA=101086.01 pB=101072.27 dp=-13.74 dpc=3.99 tol=22.81 bad=0 state=OK
+18:15:24.898 > DATA t=115273 dt=0 pA=101085.68 pB=101070.58 dp=-15.10 dpc=2.63 tol=22.81 bad=0 state=OK
+18:15:25.398 > DATA t=115773 dt=0 pA=101086.33 pB=101069.59 dp=-16.74 dpc=0.99 tol=22.81 bad=0 state=OK
+18:15:25.898 > DATA t=116273 dt=0 pA=101089.54 pB=101072.52 dp=-17.02 dpc=0.71 tol=22.81 bad=0 state=OK
+18:15:26.398 > DATA t=116773 dt=0 pA=101085.02 pB=101072.82 dp=-12.20 dpc=5.53 tol=22.81 bad=0 state=OK
+18:15:26.898 > DATA t=117273 dt=0 pA=101088.72 pB=101069.77 dp=-18.95 dpc=-1.22 tol=22.81 bad=0 state=OK
+18:15:27.398 > DATA t=117773 dt=0 pA=101088.39 pB=101071.58 dp=-16.81 dpc=0.92 tol=22.81 bad=0 state=OK
+18:15:27.898 > DATA t=118273 dt=0 pA=101087.64 pB=101072.66 dp=-14.98 dpc=2.75 tol=22.81 bad=0 state=OK
+18:15:28.208 > ACK INJECT B DROPOUT
+18:15:28.398 > DATA t=118773 dt=0 pA=101088.56 pB=101072.09 dp=nan dpc=nan tol=22.81 bad=1 state=OK
+18:15:28.898 > DATA t=119273 dt=0 pA=101088.72 pB=101070.75 dp=nan dpc=nan tol=22.81 bad=2 state=OK
+18:15:29.398 > EVENT t=119773 FAULT_SET reason=INVALID_B dpc=nan tol=22.81
+18:15:29.400 > DATA t=119773 dt=0 pA=101090.03 pB=101071.23 dp=nan dpc=nan tol=22.81 bad=3 state=FAULT
+18:15:29.898 > DATA t=120273 dt=0 pA=101089.38 pB=101074.68 dp=nan dpc=nan tol=22.81 bad=4 state=FAULT
+18:15:30.398 > DATA t=120773 dt=0 pA=101090.19 pB=101072.77 dp=nan dpc=nan tol=22.81 bad=5 state=FAULT
+18:15:30.898 > DATA t=121273 dt=0 pA=101089.31 pB=101069.55 dp=nan dpc=nan tol=22.81 bad=6 state=FAULT
+18:15:31.398 > DATA t=121773 dt=0 pA=101089.60 pB=101072.82 dp=nan dpc=nan tol=22.81 bad=7 state=FAULT
+18:15:31.898 > DATA t=122273 dt=0 pA=101089.05 pB=101071.91 dp=nan dpc=nan tol=22.81 bad=8 state=FAULT
+18:15:32.399 > DATA t=122773 dt=0 pA=101088.49 pB=101074.33 dp=nan dpc=nan tol=22.81 bad=9 state=FAULT
+18:15:32.607 > ACK CLEAR
+18:15:32.898 > DATA t=123273 dt=0 pA=101086.53 pB=101072.59 dp=-13.94 dpc=3.79 tol=22.81 bad=0 state=FAULT
+18:15:33.398 > DATA t=123773 dt=0 pA=101090.30 pB=101072.25 dp=-18.05 dpc=-0.32 tol=22.81 bad=0 state=FAULT
+18:15:33.898 > DATA t=124273 dt=0 pA=101089.80 pB=101068.46 dp=-21.34 dpc=-3.61 tol=22.81 bad=0 state=FAULT
+18:15:34.399 > DATA t=124773 dt=0 pA=101088.72 pB=101071.22 dp=-17.50 dpc=0.23 tol=22.81 bad=0 state=FAULT
+18:15:34.898 > DATA t=125273 dt=0 pA=101088.16 pB=101070.71 dp=-17.45 dpc=0.28 tol=22.81 bad=0 state=FAULT
+18:15:35.398 > EVENT t=125773 FAULT_CLEAR
+18:15:35.398 > DATA t=125773 dt=0 pA=101089.05 pB=101075.06 dp=-13.98 dpc=3.75 tol=22.81 bad=0 state=OK
+18:15:35.898 > DATA t=126273 dt=0 pA=101091.56 pB=101071.18 dp=-20.38 dpc=-2.65 tol=22.81 bad=0 state=OK
+18:15:36.398 > DATA t=126773 dt=0 pA=101087.48 pB=101072.59 dp=-14.88 dpc=2.85 tol=22.81 bad=0 state=OK
+18:15:36.898 > DATA t=127273 dt=0 pA=101088.39 pB=101069.45 dp=-18.94 dpc=-1.21 tol=22.81 bad=0 state=OK
+18:15:37.398 > DATA t=127773 dt=0 pA=101091.73 pB=101073.12 dp=-18.61 dpc=-0.88 tol=22.81 bad=0 state=OK
+18:15:37.898 > DATA t=128273 dt=0 pA=101089.05 pB=101070.83 dp=-18.22 dpc=-0.49 tol=22.81 bad=0 state=OK
+18:15:38.398 > DATA t=128773 dt=0 pA=101091.50 pB=101071.23 dp=-20.27 dpc=-2.54 tol=22.81 bad=0 state=OK
+18:15:38.898 > DATA t=129273 dt=0 pA=101089.31 pB=101069.62 dp=-19.69 dpc=-1.96 tol=22.81 bad=0 state=OK
+18:15:39.398 > DATA t=129773 dt=0 pA=101090.42 pB=101070.88 dp=-19.55 dpc=-1.82 tol=22.81 bad=0 state=OK
+18:15:39.419 > ACK INJECT A NOISE 100.00
+18:15:39.898 > DATA t=130273 dt=0 pA=101182.26 pB=101074.32 dp=-107.94 dpc=-90.21 tol=22.81 bad=1 state=OK
+18:15:40.398 > DATA t=130773 dt=0 pA=101063.43 pB=101075.01 dp=11.58 dpc=29.31 tol=22.81 bad=2 state=OK
+18:15:40.897 > EVENT t=131273 FAULT_SET reason=DISAGREE dpc=-66.00 tol=22.81
+18:15:40.900 > DATA t=131273 dt=0 pA=101158.57 pB=101074.84 dp=-83.73 dpc=-66.00 tol=22.81 bad=3 state=FAULT
+18:15:41.398 > DATA t=131773 dt=0 pA=101036.10 pB=101071.23 dp=35.12 dpc=52.86 tol=22.81 bad=4 state=FAULT
+18:15:41.898 > DATA t=132273 dt=0 pA=101090.85 pB=101072.25 dp=-18.60 dpc=-0.87 tol=22.81 bad=0 state=FAULT
+18:15:42.398 > DATA t=132773 dt=0 pA=101153.01 pB=101074.84 dp=-78.16 dpc=-60.43 tol=22.81 bad=1 state=FAULT
+18:15:42.898 > DATA t=133273 dt=0 pA=101043.72 pB=101066.52 dp=22.80 dpc=40.54 tol=22.81 bad=2 state=FAULT
+18:15:43.398 > DATA t=133773 dt=0 pA=101172.66 pB=101070.83 dp=-101.84 dpc=-84.11 tol=22.81 bad=3 state=FAULT
+18:15:43.527 > ACK CLEAR
+18:15:43.898 > DATA t=134273 dt=0 pA=101090.59 pB=101072.20 dp=-18.38 dpc=-0.65 tol=22.81 bad=0 state=FAULT
+18:15:44.398 > DATA t=134773 dt=0 pA=101092.32 pB=101071.22 dp=-21.10 dpc=-3.37 tol=22.81 bad=0 state=FAULT
+18:15:44.898 > DATA t=135273 dt=0 pA=101088.89 pB=101072.04 dp=-16.85 dpc=0.88 tol=22.81 bad=0 state=FAULT
+18:15:45.398 > DATA t=135773 dt=0 pA=101087.02 pB=101070.30 dp=-16.71 dpc=1.02 tol=22.81 bad=0 state=FAULT
+18:15:45.898 > DATA t=136273 dt=0 pA=101088.79 pB=101071.52 dp=-17.27 dpc=0.46 tol=22.81 bad=0 state=FAULT
+18:15:46.397 > EVENT t=136773 FAULT_CLEAR
+18:15:46.398 > DATA t=136773 dt=0 pA=101088.39 pB=101072.56 dp=-15.83 dpc=1.90 tol=22.81 bad=0 state=OK
+18:15:46.898 > DATA t=137273 dt=0 pA=101091.50 pB=101072.59 dp=-18.91 dpc=-1.18 tol=22.81 bad=0 state=OK
+18:15:47.398 > DATA t=137773 dt=0 pA=101089.70 pB=101072.56 dp=-17.14 dpc=0.59 tol=22.81 bad=0 state=OK
+18:15:47.898 > DATA t=138273 dt=0 pA=101089.54 pB=101072.91 dp=-16.63 dpc=1.10 tol=22.81 bad=0 state=OK
+18:15:48.397 > DATA t=138773 dt=0 pA=101089.64 pB=101073.98 dp=-15.66 dpc=2.07 tol=22.81 bad=0 state=OK
+18:15:48.898 > DATA t=139273 dt=0 pA=101091.02 pB=101068.80 dp=-22.21 dpc=-4.48 tol=22.81 bad=0 state=OK
+18:15:49.048 > ACK INJECT B NOISE 100.00
+18:15:49.398 > DATA t=139773 dt=0 pA=101089.80 pB=101079.02 dp=-10.78 dpc=6.95 tol=22.81 bad=0 state=OK
+18:15:49.898 > DATA t=140273 dt=0 pA=101091.59 pB=101048.08 dp=-43.52 dpc=-25.79 tol=22.81 bad=1 state=OK
+18:15:50.397 > DATA t=140773 dt=0 pA=101089.54 pB=101084.41 dp=-5.13 dpc=12.60 tol=22.81 bad=0 state=OK
+18:15:50.898 > DATA t=141273 dt=0 pA=101089.21 pB=101136.71 dp=47.50 dpc=65.23 tol=22.81 bad=1 state=OK
+18:15:51.398 > DATA t=141773 dt=0 pA=101090.19 pB=100995.82 dp=-94.37 dpc=-76.64 tol=22.81 bad=2 state=OK
+18:15:51.897 > EVENT t=142273 FAULT_SET reason=DISAGREE dpc=38.35 tol=22.81
+18:15:51.900 > DATA t=142273 dt=0 pA=101091.34 pB=101111.95 dp=20.62 dpc=38.35 tol=22.81 bad=3 state=FAULT
+18:15:52.398 > DATA t=142773 dt=0 pA=101090.03 pB=101066.26 dp=-23.77 dpc=-6.04 tol=22.81 bad=0 state=FAULT
+18:15:52.897 > DATA t=143273 dt=0 pA=101088.95 pB=101004.35 dp=-84.60 dpc=-66.87 tol=22.81 bad=1 state=FAULT
+18:15:53.387 > ACK CLEAR
+18:15:53.397 > DATA t=143773 dt=0 pA=101087.97 pB=101071.00 dp=-16.97 dpc=0.76 tol=22.81 bad=0 state=FAULT
+18:15:53.898 > DATA t=144273 dt=0 pA=101088.62 pB=101069.75 dp=-18.88 dpc=-1.14 tol=22.81 bad=0 state=FAULT
+18:15:54.398 > DATA t=144773 dt=0 pA=101087.41 pB=101067.20 dp=-20.21 dpc=-2.48 tol=22.81 bad=0 state=FAULT
+18:15:54.897 > DATA t=145273 dt=0 pA=101088.06 pB=101071.70 dp=-16.37 dpc=1.36 tol=22.81 bad=0 state=FAULT
+18:15:55.397 > DATA t=145773 dt=0 pA=101088.06 pB=101070.13 dp=-17.93 dpc=-0.20 tol=22.81 bad=0 state=FAULT
+18:15:55.897 > EVENT t=146273 FAULT_CLEAR
+18:15:55.898 > DATA t=146273 dt=0 pA=101087.48 pB=101067.22 dp=-20.26 dpc=-2.53 tol=22.81 bad=0 state=OK
+18:15:56.398 > DATA t=146773 dt=0 pA=101089.28 pB=101072.59 dp=-16.69 dpc=1.04 tol=22.81 bad=0 state=OK
+18:15:56.897 > DATA t=147273 dt=0 pA=101089.60 pB=101073.63 dp=-15.97 dpc=1.76 tol=22.81 bad=0 state=OK
+18:15:57.398 > DATA t=147773 dt=0 pA=101089.96 pB=101068.29 dp=-21.67 dpc=-3.94 tol=22.81 bad=0 state=OK
+18:15:57.897 > DATA t=148273 dt=0 pA=101088.13 pB=101071.75 dp=-16.38 dpc=1.35 tol=22.81 bad=0 state=OK
+18:15:58.308 > ACK INJECT B OFFSET 10.00
+18:15:58.398 > DATA t=148773 dt=0 pA=101090.91 pB=101082.91 dp=-8.01 dpc=9.72 tol=22.81 bad=0 state=OK
+18:15:58.898 > DATA t=149273 dt=0 pA=101086.50 pB=101082.42 dp=-4.08 dpc=13.65 tol=22.81 bad=0 state=OK
+18:15:59.397 > DATA t=149773 dt=0 pA=101090.84 pB=101082.55 dp=-8.30 dpc=9.43 tol=22.81 bad=0 state=OK
+18:15:59.897 > DATA t=150273 dt=0 pA=101089.94 pB=101081.22 dp=-8.72 dpc=9.01 tol=22.81 bad=0 state=OK
+18:16:00.398 > DATA t=150773 dt=0 pA=101089.21 pB=101084.45 dp=-4.76 dpc=12.97 tol=22.81 bad=0 state=OK
+18:16:00.897 > DATA t=151273 dt=0 pA=101088.79 pB=101083.77 dp=-5.02 dpc=12.71 tol=22.81 bad=0 state=OK
+18:16:01.397 > DATA t=151773 dt=0 pA=101089.94 pB=101081.73 dp=-8.20 dpc=9.53 tol=22.81 bad=0 state=OK
+18:16:01.897 > DATA t=152273 dt=0 pA=101091.83 pB=101080.31 dp=-11.52 dpc=6.21 tol=22.81 bad=0 state=OK
+18:16:02.397 > DATA t=152773 dt=0 pA=101087.31 pB=101084.16 dp=-3.16 dpc=14.57 tol=22.81 bad=0 state=OK
+18:16:02.897 > DATA t=153273 dt=0 pA=101087.08 pB=101082.27 dp=-4.81 dpc=12.92 tol=22.81 bad=0 state=OK
+18:16:03.017 > ACK CLEAR
+18:16:03.397 > DATA t=153773 dt=0 pA=101088.95 pB=101067.42 dp=-21.53 dpc=-3.80 tol=22.81 bad=0 state=OK
+18:16:03.897 > DATA t=154273 dt=0 pA=101088.72 pB=101073.25 dp=-15.47 dpc=2.26 tol=22.81 bad=0 state=OK
+18:16:04.397 > DATA t=154773 dt=0 pA=101086.66 pB=101071.18 dp=-15.48 dpc=2.25 tol=22.81 bad=0 state=OK
+18:16:04.897 > DATA t=155273 dt=0 pA=101088.45 pB=101074.32 dp=-14.13 dpc=3.60 tol=22.81 bad=0 state=OK
+18:16:05.397 > DATA t=155773 dt=0 pA=101089.86 pB=101070.36 dp=-19.50 dpc=-1.77 tol=22.81 bad=0 state=OK
+18:16:05.897 > DATA t=156273 dt=0 pA=101086.92 pB=101071.05 dp=-15.88 dpc=1.86 tol=22.81 bad=0 state=OK
+18:16:06.397 > DATA t=156773 dt=0 pA=101088.72 pB=101071.96 dp=-16.76 dpc=0.97 tol=22.81 bad=0 state=OK
+18:16:06.897 > DATA t=157273 dt=0 pA=101087.74 pB=101074.16 dp=-13.59 dpc=4.14 tol=22.81 bad=0 state=OK
+18:16:07.397 > DATA t=157773 dt=0 pA=101088.06 pB=101072.42 dp=-15.64 dpc=2.09 tol=22.81 bad=0 state=OK
+18:16:07.627 > ERR BAD_NUMBER
+18:16:07.897 > DATA t=158273 dt=0 pA=101087.64 pB=101071.17 dp=-16.47 dpc=1.26 tol=22.81 bad=0 state=OK
+18:16:08.397 > DATA t=158773 dt=0 pA=101088.30 pB=101070.02 dp=-18.28 dpc=-0.55 tol=22.81 bad=0 state=OK
+18:16:08.897 > DATA t=159273 dt=0 pA=101089.28 pB=101070.83 dp=-18.45 dpc=-0.72 tol=22.81 bad=0 state=OK
+18:16:09.397 > DATA t=159773 dt=0 pA=101085.68 pB=101070.66 dp=-15.02 dpc=2.71 tol=22.81 bad=0 state=OK
+18:16:09.897 > DATA t=160273 dt=0 pA=101088.23 pB=101072.21 dp=-16.02 dpc=1.71 tol=22.81 bad=0 state=OK
+18:16:10.397 > DATA t=160773 dt=0 pA=101088.56 pB=101072.73 dp=-15.84 dpc=1.89 tol=22.81 bad=0 state=OK
+18:16:10.897 > DATA t=161273 dt=0 pA=101086.66 pB=101071.56 dp=-15.09 dpc=2.64 tol=22.81 bad=0 state=OK
+18:16:11.397 > DATA t=161773 dt=0 pA=101085.52 pB=101071.91 dp=-13.61 dpc=4.12 tol=22.81 bad=0 state=OK
+18:16:11.897 > DATA t=162273 dt=0 pA=101086.66 pB=101072.27 dp=-14.39 dpc=3.34 tol=22.81 bad=0 state=OK
+18:16:12.397 > DATA t=162773 dt=0 pA=101087.41 pB=101073.59 dp=-13.82 dpc=3.91 tol=22.81 bad=0 state=OK
+18:16:12.897 > DATA t=163273 dt=0 pA=101085.02 pB=101070.36 dp=-14.66 dpc=3.07 tol=22.81 bad=0 state=OK
+18:16:13.397 > DATA t=163773 dt=0 pA=101086.43 pB=101074.11 dp=-12.32 dpc=5.41 tol=22.81 bad=0 state=OK
+18:16:13.897 > DATA t=164273 dt=0 pA=101083.16 pB=101070.49 dp=-12.66 dpc=5.07 tol=22.81 bad=0 state=OK
+18:16:14.397 > DATA t=164773 dt=0 pA=101084.53 pB=101072.04 dp=-12.49 dpc=5.24 tol=22.81 bad=0 state=OK
+18:16:14.897 > DATA t=165273 dt=0 pA=101085.88 pB=101070.82 dp=-15.05 dpc=2.68 tol=22.81 bad=0 state=OK
+18:16:15.397 > DATA t=165773 dt=0 pA=101087.58 pB=101072.55 dp=-15.03 dpc=2.70 tol=22.81 bad=0 state=OK
+18:16:15.897 > DATA t=166273 dt=0 pA=101086.11 pB=101069.27 dp=-16.84 dpc=0.89 tol=22.81 bad=0 state=OK
+18:16:16.397 > DATA t=166773 dt=0 pA=101087.58 pB=101069.96 dp=-17.62 dpc=0.11 tol=22.81 bad=0 state=OK
+18:16:16.897 > DATA t=167273 dt=0 pA=101087.02 pB=101073.29 dp=-13.73 dpc=4.00 tol=22.81 bad=0 state=OK
