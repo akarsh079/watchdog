@@ -3,12 +3,12 @@
 #include <Wire.h>
 #include "Sensor.h"
 #include "Stats.h"
-
+ 
 //globals
 enum class FaultType { NONE, OFFSET, NOISE, DROPOUT };
 struct FaultConfig { FaultType type; char sensor; float value; };
 FaultConfig defaultFaultConfig = {FaultType::NONE, 'B', 0.0f};
-SemaphoreHandle_t globalMutex; 
+SemaphoreHandle_t globalMutex;
  
 // constants
 constexpr uint8_t STATUS_LED_PIN = 25;
@@ -91,11 +91,11 @@ void sensorTask(void *param){
     vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(500));
   }
 }
-
+ 
 void handleCommand(char* line){
   char *words[MAX_WORDS];
   size_t count = 0;
-
+ 
   char *tok = strtok(line, " ");
   while (tok != NULL && count < MAX_WORDS) {
     words[count] = tok;
@@ -107,59 +107,59 @@ void handleCommand(char* line){
   }
   if(strcmp(words[0], "CLEAR") == 0){
     if(count != 1){
-      Serial.println("ERR wrong word count");
+      Serial.println("ERR WRONG_WORD_COUNT");
     }
     else{
       xSemaphoreTake(globalMutex, portMAX_DELAY);
       defaultFaultConfig.type = FaultType::NONE;
-      xSemaphoreGive(globalMutex); 
-      Serial.println("PARSED CLEAR");
+      xSemaphoreGive(globalMutex);
+      Serial.println("ACK CLEAR");
     }
   }
   else if(strcmp(words[0], "PING") == 0){
     if(count != 1){
-      Serial.println("ERR wrong word count");
+      Serial.println("ERR WRONG_WORD_COUNT");
     }
     else{
-      Serial.println("PARSED PING");
+      Serial.println("ACK PING");
     }
   }
   else if(strcmp(words[0], "INJECT") == 0){
     if(count < 3){
-      Serial.println("ERR wrong word count");
+      Serial.println("ERR WRONG_WORD_COUNT");
       return;
     }
     if(!(strcmp(words[1], "A") == 0 || strcmp(words[1], "B") == 0)){
-      Serial.println("ERR bad sensor");
+      Serial.println("ERR BAD_SENSOR");
       return;
     }
     if(!(strcmp(words[2], "OFFSET") == 0 || strcmp(words[2], "NOISE") == 0 || strcmp(words[2], "DROPOUT") == 0)){
-      Serial.println("ERR bad type");
+      Serial.println("ERR BAD_TYPE");
       return;
     }
-
+ 
     if(strcmp(words[2], "DROPOUT") == 0){
       if(count != 3){
-        Serial.println("ERR wrong word count");
+        Serial.println("ERR WRONG_WORD_COUNT");
       }
       else{
         FaultConfig localFaultConfig = {FaultType::DROPOUT, words[1][0], 0.0f};
         xSemaphoreTake(globalMutex, portMAX_DELAY);
         defaultFaultConfig = localFaultConfig;
         xSemaphoreGive(globalMutex);
-        Serial.printf("PARSED INJECT sensor=%s type=DROPOUT\n", words[1]);
+        Serial.printf("ACK INJECT %s DROPOUT\n", words[1]);
       }
       return;
     }
     else if(strcmp(words[2], "NOISE") == 0 || strcmp(words[2], "OFFSET") == 0){
       if(count != 4){
-        Serial.println("ERR wrong word count");
+        Serial.println("ERR WRONG_WORD_COUNT");
       }
       else{
-        char *end; 
+        char *end;
         float v = strtof(words[3], &end);
         if((end == words[3] || *end != '\0') || (strcmp(words[2], "NOISE") == 0 && v <= 0)){
-          Serial.println("ERR bad number");
+          Serial.println("ERR BAD_NUMBER");
           return;
         }
         FaultConfig localFaultConfig = {FaultType::OFFSET, words[1][0], v};
@@ -169,17 +169,17 @@ void handleCommand(char* line){
         xSemaphoreTake(globalMutex, portMAX_DELAY);
         defaultFaultConfig = localFaultConfig;
         xSemaphoreGive(globalMutex);
-
-        Serial.printf("PARSED INJECT sensor=%s type=%s value=%.2f\n", words[1], words[2], v);
+ 
+        Serial.printf("ACK INJECT %s %s %.2f\n", words[1], words[2], v);
       }
       return;
     }
   }
   else{
-    Serial.println("ERR unknown command");
+    Serial.println("ERR UNKNOWN_COMMAND");
   }
 }
-
+ 
 void commandTask(void *param){
   char buf[64];
   size_t len = 0;
@@ -196,7 +196,7 @@ void commandTask(void *param){
           handleCommand(buf);
         }
         else if(overflow == true){
-          Serial.println("ERR line too long");
+          Serial.println("ERR LINE_TOO_LONG");
         }
         len = 0;
         overflow = false;
@@ -316,11 +316,11 @@ void comparatorTask(void *param){
     if (xQueueReceive(queueA, &rA, portMAX_DELAY) != pdTRUE) {continue;}
     Reading rB;
     if (xQueueReceive(queueB, &rB, portMAX_DELAY) != pdTRUE) {continue;}
-
+ 
     xSemaphoreTake(globalMutex, portMAX_DELAY);
     FaultConfig localFaultConfig = defaultFaultConfig;
     xSemaphoreGive(globalMutex);
-
+ 
     Reading *target = (localFaultConfig.sensor == 'A') ? &rA : &rB;
     switch(localFaultConfig.type){
       case (FaultType::OFFSET):
@@ -366,29 +366,24 @@ void comparatorTask(void *param){
     // state transitions (CAL_FAILED matches neither, so it never leaves)
     if(STATE == SystemState::OK && badCount >= N_SET){
       STATE = SystemState::FAULT;
-      Serial.print("EVENT t=");
-      Serial.print(rA.timestampMS);
-      Serial.print(" FAULT_SET reason=");
+ 
+      // step 1: decide the reason
+      const char *reason = "DISAGREE";
       if(!rA.valid){
-        Serial.print("INVALID_A");
+        reason = "INVALID_A";
       }
       else if(!rB.valid){
-        Serial.print("INVALID_B");
+        reason = "INVALID_B";
       }
-      else{
-        Serial.print("DISAGREE");
-      }
-      Serial.print(" dpc=");
-      Serial.print(dpc);
-      Serial.print(" tol=");
-      Serial.println(tolerance);
+ 
+      // step 2: print the whole line once
+      Serial.printf("EVENT t=%lu FAULT_SET reason=%s dpc=%.2f tol=%.2f\n",
+                    (unsigned long)rA.timestampMS, reason, dpc, tolerance);
     }
  
     if(STATE == SystemState::FAULT && goodCount >= N_CLEAR){
       STATE = SystemState::OK;
-      Serial.print("EVENT t=");
-      Serial.print(rA.timestampMS);
-      Serial.println(" FAULT_CLEAR");
+      Serial.printf("EVENT t=%lu FAULT_CLEAR\n", (unsigned long)rA.timestampMS);
     }
  
     // LED follows the state, not the single reading
@@ -445,7 +440,7 @@ void setup(){
   else{
     Serial.println("SENSOR B OK");
   }
-
+ 
   globalMutex = xSemaphoreCreateMutex();
  
   queueA = xQueueCreate(10, sizeof(Reading));
