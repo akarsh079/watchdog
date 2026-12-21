@@ -3,6 +3,12 @@
 #include <Wire.h>
 #include "Sensor.h"
 #include "Stats.h"
+
+//globals
+enum class FaultType { NONE, OFFSET, NOISE, DROPOUT };
+struct FaultConfig { FaultType type; char sensor; float value; };
+FaultConfig defaultFaultConfig = {FaultType::NONE, 'B', 0.0f};
+SemaphoreHandle_t globalMutex; 
  
 // constants
 constexpr uint8_t STATUS_LED_PIN = 25;
@@ -104,6 +110,9 @@ void handleCommand(char* line){
       Serial.println("ERR wrong word count");
     }
     else{
+      xSemaphoreTake(globalMutex, portMAX_DELAY);
+      defaultFaultConfig.type = FaultType::NONE;
+      xSemaphoreGive(globalMutex); 
       Serial.println("PARSED CLEAR");
     }
   }
@@ -134,6 +143,10 @@ void handleCommand(char* line){
         Serial.println("ERR wrong word count");
       }
       else{
+        FaultConfig localFaultConfig = {FaultType::DROPOUT, words[1][0], 0.0f};
+        xSemaphoreTake(globalMutex, portMAX_DELAY);
+        defaultFaultConfig = localFaultConfig;
+        xSemaphoreGive(globalMutex);
         Serial.printf("PARSED INJECT sensor=%s type=DROPOUT\n", words[1]);
       }
       return;
@@ -149,6 +162,14 @@ void handleCommand(char* line){
           Serial.println("ERR bad number");
           return;
         }
+        FaultConfig localFaultConfig = {FaultType::OFFSET, words[1][0], v};
+        if(strcmp(words[2], "NOISE") == 0){
+          localFaultConfig.type = FaultType::NOISE;
+        }
+        xSemaphoreTake(globalMutex, portMAX_DELAY);
+        defaultFaultConfig = localFaultConfig;
+        xSemaphoreGive(globalMutex);
+
         Serial.printf("PARSED INJECT sensor=%s type=%s value=%.2f\n", words[1], words[2], v);
       }
       return;
@@ -295,6 +316,24 @@ void comparatorTask(void *param){
     if (xQueueReceive(queueA, &rA, portMAX_DELAY) != pdTRUE) {continue;}
     Reading rB;
     if (xQueueReceive(queueB, &rB, portMAX_DELAY) != pdTRUE) {continue;}
+
+    xSemaphoreTake(globalMutex, portMAX_DELAY);
+    FaultConfig localFaultConfig = defaultFaultConfig;
+    xSemaphoreGive(globalMutex);
+
+    Reading *target = (localFaultConfig.sensor == 'A') ? &rA : &rB;
+    switch(localFaultConfig.type){
+      case (FaultType::OFFSET):
+        target->pressure += localFaultConfig.value;
+        break;
+      case (FaultType::NOISE):
+        target->pressure += random(-1000, 1001) / 1000.0f * localFaultConfig.value;
+        break;
+      case (FaultType::DROPOUT):
+        target->valid = false;
+        break;
+      case (FaultType::NONE): break;
+    }
  
     int32_t dt = static_cast<int32_t>(rB.timestampMS - rA.timestampMS);
  
@@ -406,6 +445,8 @@ void setup(){
   else{
     Serial.println("SENSOR B OK");
   }
+
+  globalMutex = xSemaphoreCreateMutex();
  
   queueA = xQueueCreate(10, sizeof(Reading));
   queueB = xQueueCreate(10, sizeof(Reading));
